@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class PickBoostScript : MonoBehaviour
 {
@@ -11,6 +12,9 @@ public class PickBoostScript : MonoBehaviour
     public GameObject SpeedBoostIcon;
     public GameObject JumpBoostIcon;
     public GameObject ControlBoostIcon;
+    public Image SpeedBoostIconImage;
+    public Image JumpBoostIconImage;
+    public Image ControlBoostIconImage;
 
     public bool boostHeld;
     public string[] boostTypes;
@@ -21,6 +25,10 @@ public class PickBoostScript : MonoBehaviour
         boostTypes[0] = "speed";
         boostTypes[1] = "jump";
         boostTypes[2] = "control";
+
+        SpeedBoostIcon.SetActive(false);
+        JumpBoostIcon.SetActive(false);
+        ControlBoostIcon.SetActive(false);
     }
 
     // Update is called once per frame
@@ -57,9 +65,9 @@ public class PickBoostScript : MonoBehaviour
                     JumpBoostScript.enabled = false;
                     ControlBoostScript.enabled = false;
                     m_Text.text = "Boost Available: Speed";
-                    SpeedBoostIcon.transform.position = new Vector3(1550, 25, 0);
-                    JumpBoostIcon.transform.position = new Vector3(1550, -200, 0);
-                    ControlBoostIcon.transform.position = new Vector3(1550,- 200, 0);
+                    SpeedBoostIcon.SetActive(true);
+                    JumpBoostIcon.SetActive(false);
+                    ControlBoostIcon.SetActive(false);
                     return;
                 }
                 if (boostTypes[pickBoost] == "jump")
@@ -69,10 +77,9 @@ public class PickBoostScript : MonoBehaviour
                     SpeedBoostScript.enabled = false;
                     ControlBoostScript.enabled = false;
                     m_Text.text = "Boost Available: Jump";
-                    JumpBoostIcon.transform.position = new Vector3(1550, 25, 0);
-                    SpeedBoostIcon.transform.position = new Vector3(1550, -200, 0);
-                    ControlBoostIcon.transform.position = new Vector3(1550, -200, 0);
-                    return;
+                    JumpBoostIcon.SetActive(true);
+                    SpeedBoostIcon.SetActive(false);
+                    ControlBoostIcon.SetActive(false);
                 }
                 if (boostTypes[pickBoost] == "control")
                 {
@@ -81,9 +88,9 @@ public class PickBoostScript : MonoBehaviour
                     SpeedBoostScript.enabled = false;
                     JumpBoostScript.enabled = false;
                     m_Text.text = "Boost Available: Control";
-                    ControlBoostIcon.transform.position = new Vector3(1550, 25, 0);
-                    SpeedBoostIcon.transform.position = new Vector3(1550, -200, 0);
-                    JumpBoostIcon.transform.position = new Vector3(1550, -200, 0);
+                    ControlBoostIcon.SetActive(true);
+                    SpeedBoostIcon.SetActive(false);
+                    JumpBoostIcon.SetActive(false);
                     return;
                 }
                 

@@ -6,6 +6,10 @@ using UnityEngine.UI;
 public class MenuScript : MonoBehaviour
 {
    
+    public void MainMenu()
+    {
+        SceneManager.LoadScene(0);
+    }
     
     public void PlaySet()
     {
@@ -19,6 +23,11 @@ public class MenuScript : MonoBehaviour
     public void PlayTrack()
     {
         SceneManager.LoadScene(3);
+    }
+
+    public void rebindMenu()
+    {
+        SceneManager.LoadScene(4);
     }
 
 

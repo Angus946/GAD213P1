@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using TMPro;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class BoostBaseScript : MonoBehaviour
 {
@@ -25,6 +26,8 @@ public class BoostBaseScript : MonoBehaviour
     public Image SpeedBoostIconImage;
     public Image JumpBoostIconImage;
     public Image ControlBoostIconImage;
+
+    public InputActionReference Boost;
     
 
 
@@ -32,22 +35,27 @@ public class BoostBaseScript : MonoBehaviour
     protected virtual void Start()
     {
         rb = GetComponent<Rigidbody>();
-       
+
+    }
+
+    private void OnEnable()
+    {
+        Boost.action.started += BoostInput;
+    }
+    private void OnDisable()
+    {
+        Boost.action.started -= BoostInput;
     }
 
     // Update is called once per frame
     protected virtual void Update()
     {
-        BoostInput();
         boostHeld = boostScript.boostHeld;
     }
 
-    protected void BoostInput()
+    protected void BoostInput(InputAction.CallbackContext obj)
     {
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            BoostTestFunc();
-        }
+        BoostTestFunc();
     }
 
     protected virtual void BoostTestFunc()
@@ -87,9 +95,9 @@ public class BoostBaseScript : MonoBehaviour
         speedBoostScript.enabled = false;
         jumpBoostScript.enabled = false;
         controlBoostScript.enabled = false;
-        SpeedBoostIcon.transform.position = new Vector3(0, -300, 0);
-        JumpBoostIcon.transform.position = new Vector3(0, -300, 0);
-        ControlBoostIcon.transform.position = new Vector3(0, -300, 0);
+        SpeedBoostIcon.SetActive(false);
+        JumpBoostIcon.SetActive(false);
+        ControlBoostIcon.SetActive(false);
         SpeedBoostIconImage.color = Color.white;
         JumpBoostIconImage.color = Color.white;
         ControlBoostIconImage.color = Color.white;
