@@ -7,7 +7,6 @@ using UnityEngine.InputSystem;
 
 public class BoostBaseScript : MonoBehaviour
 {
-    protected bool boostHeld;
    
 
     protected bool boostActive = false;
@@ -50,7 +49,7 @@ public class BoostBaseScript : MonoBehaviour
     // Update is called once per frame
     protected virtual void Update()
     {
-        boostHeld = boostScript.boostHeld;
+
     }
 
     protected void BoostInput(InputAction.CallbackContext obj)
@@ -60,13 +59,20 @@ public class BoostBaseScript : MonoBehaviour
 
     protected virtual void BoostTestFunc()
     {
-        if (boostHeld)
+        if (boostScript.boostHeld)
         {
             boostActive = true;
-            boostHeld = false;
             Debug.Log("Boost Activated");
             BoostFunc();
-            StartCoroutine("BoostTimer");
+            if (BoostTime > 0)
+            {
+                StartCoroutine("BoostTimer");
+            }
+            else if (BoostTime < 0)
+            {
+                StopBoost();
+            }
+            
         }
         else
         {
@@ -77,9 +83,9 @@ public class BoostBaseScript : MonoBehaviour
 
     protected virtual void BoostFunc()
     {
-        SpeedBoostIconImage.color = Color.black;
-        JumpBoostIconImage.color = Color.black;
-        ControlBoostIconImage.color = Color.black;
+        
+        
+       
     }
 
     protected IEnumerator BoostTimer()
@@ -90,17 +96,13 @@ public class BoostBaseScript : MonoBehaviour
     protected virtual void StopBoost()
     {
         boostActive = false;
-        boostHeld = false;
+        boostScript.boostHeld = false;
         Debug.Log("Boost Stopped");
-        speedBoostScript.enabled = false;
-        jumpBoostScript.enabled = false;
-        controlBoostScript.enabled = false;
-        SpeedBoostIcon.SetActive(false);
-        JumpBoostIcon.SetActive(false);
-        ControlBoostIcon.SetActive(false);
         SpeedBoostIconImage.color = Color.white;
         JumpBoostIconImage.color = Color.white;
         ControlBoostIconImage.color = Color.white;
         TextBox.text = "Boost Available: none";
+        
     }
+
 }

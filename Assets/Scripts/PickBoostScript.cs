@@ -16,7 +16,10 @@ public class PickBoostScript : MonoBehaviour
     public Image JumpBoostIconImage;
     public Image ControlBoostIconImage;
 
-    public bool boostHeld;
+    public bool boostHeld
+    {
+        get; set;
+    }
     public string[] boostTypes;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,7 +45,11 @@ public class PickBoostScript : MonoBehaviour
         if (other.CompareTag("BoostItem"))
         {
             Debug.Log("boost item collected");
-            PickBoostFunc();
+            if (!boostHeld)
+            {
+                PickBoostFunc();
+            }
+            
             boostHeld = true;
         }
     }
