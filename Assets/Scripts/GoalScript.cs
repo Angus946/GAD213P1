@@ -11,6 +11,10 @@ public class GoalScript : MonoBehaviour
     public GoalSpawnScript GoalSpawn;
     public bool randomSpawn = true;
     public int goals;
+
+
+    public PackageScript PScript;
+    public PackageCheckScript PCheckScript;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,19 +33,27 @@ public class GoalScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Goal"))
         {
+            PCheckScript.CheckPackages();
             if (goalScored) { return; }
-            goalScored = true;
-            Debug.Log("goal hit");
-            other.gameObject.SetActive(false);
-            Score();
-            StartCoroutine(BoolDelay());
+            if (PCheckScript.packageHeld)
+            {
+                goalScored = true;
+                Debug.Log("goal hit");
+                other.gameObject.SetActive(false);
+                PScript.PackageDespawn();
+                Score();
+                StartCoroutine(BoolDelay());
+                PCheckScript.PackageReset();
+            }
+                
+            
+            
         }
     }
     IEnumerator BoolDelay()
@@ -49,6 +61,7 @@ public class GoalScript : MonoBehaviour
         yield return new WaitForSeconds(.1f);
         goalScored = false;
     }
+
 
     void Score()
     {
@@ -70,6 +83,11 @@ public class GoalScript : MonoBehaviour
             }
         }
         
+    }
+
+    void PackageCheck()
+    {
+
     }
 
     
